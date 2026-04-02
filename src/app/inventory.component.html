@@ -1,0 +1,222 @@
+<!-- ═══════════════════════════════════════ Inventario ════════════ -->
+
+<header class="flex justify-between items-end mb-8">
+  <div>
+    <h1 class="font-headline text-primary text-[3.5rem]">Inventario 🍬</h1>
+    <p class="text-on-surface-variant text-[1.5rem]">Gestiona tus productos y niveles de stock</p>
+  </div>
+  <div class="flex gap-4">
+    <div class="relative">
+      <mat-icon class="absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</mat-icon>
+      <input type="text" [value]="searchQuery()" (input)="searchQuery.set($any($event.target).value); loadProducts()"
+        class="bg-surface-container rounded-xl py-3 pl-12 pr-5 border-none outline-none focus:ring-2 focus:ring-primary/30 w-72 text-[1.4rem]"
+        placeholder="Buscar producto...">
+    </div>
+    <button (click)="openNew()"
+      class="flex items-center gap-2 candy-gradient text-white px-6 py-3 rounded-xl font-bold hover:opacity-90 active:scale-95 transition-all shadow-md text-[1.4rem]">
+      <mat-icon>add</mat-icon> Nuevo Producto
+    </button>
+  </div>
+</header>
+
+<!-- Stats -->
+<div class="grid grid-cols-3 gap-6 mb-8">
+  <div class="bg-white rounded-2xl p-6 shadow-md text-center">
+    <p class="text-[1.2rem] font-bold uppercase text-on-surface-variant tracking-wider mb-2">Total Productos</p>
+    <p class="font-headline text-primary text-[4rem]">{{ totalProducts() }}</p>
+  </div>
+  <div class="bg-secondary-container rounded-2xl p-6 shadow-md text-center">
+    <p class="text-[1.2rem] font-bold uppercase text-on-secondary-container tracking-wider mb-2">⚠️ Stock Bajo</p>
+    <p class="font-headline text-secondary text-[4rem]">{{ lowStockCount() }}</p>
+  </div>
+  <div class="bg-error-container rounded-2xl p-6 shadow-md text-center">
+    <p class="text-[1.2rem] font-bold uppercase text-on-error-container tracking-wider mb-2">🔴 Agotados</p>
+    <p class="font-headline text-error text-[4rem]">{{ outOfStockCount() }}</p>
+  </div>
+</div>
+
+<!-- Tabla de productos -->
+<div class="bg-white rounded-2xl shadow-md overflow-hidden">
+  <!-- Header -->
+  <div class="grid grid-cols-12 gap-4 px-6 py-4 bg-primary-container text-on-primary-container text-[1.2rem] font-black uppercase tracking-wider">
+    <div class="col-span-4">Producto</div>
+    <div class="col-span-2">Categoría</div>
+    <div class="col-span-2">Precio</div>
+    <div class="col-span-2">Stock</div>
+    <div class="col-span-2 text-right">Acciones</div>
+  </div>
+
+  @if (loading()) {
+    <div class="divide-y divide-surface-container">
+      @for (n of [1,2,3,4]; track n) {
+        <div class="h-20 mx-6 my-4 bg-surface-container rounded-xl animate-pulse"></div>
+      }
+    </div>
+  } @else {
+    <div class="divide-y divide-surface-container/50">
+      @for (product of products(); track product.id) {
+        <div class="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-surface-container-low transition-colors"
+          [class.opacity-50]="!product.is_active">
+          <div class="col-span-4 flex items-center gap-4">
+            <img [src]="product.image_url || 'https://picsum.photos/seed/' + product.id + '/100/100'"
+              [alt]="product.name" class="w-14 h-14 rounded-xl object-cover shadow-sm">
+            <div>
+              <p class="font-bold text-[1.5rem] text-on-surface">{{ product.name }}</p>
+              <p class="text-on-surface-variant text-[1.2rem] line-clamp-1">{{ product.description }}</p>
+            </div>
+          </div>
+
+          <div class="col-span-2">
+            <span class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full text-[1.1rem] font-bold">
+              {{ product.category_name || '—' }}
+            </span>
+          </div>
+
+          <div class="col-span-2 font-black text-primary text-[1.6rem]">{{ product.price.toFixed(2) }}</div>
+
+          <div class="col-span-2">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="font-bold text-[1.4rem]"
+                [class.text-error]="getStockStatus(product) === 'out'"
+                [class.text-secondary]="getStockStatus(product) === 'low'"
+                [class.text-on-surface]="getStockStatus(product) === 'ok'">
+                {{ product.stock }} uds
+              </span>
+              @if (getStockStatus(product) === 'low') {
+                <span class="bg-secondary-container text-on-secondary-container text-[1rem] px-2 py-0.5 rounded-full font-bold">Bajo</span>
+              }
+              @if (getStockStatus(product) === 'out') {
+                <span class="bg-error-container text-on-error-container text-[1rem] px-2 py-0.5 rounded-full font-bold">Agotado</span>
+              }
+            </div>
+            <div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all"
+                [class.bg-tertiary]="getStockStatus(product) === 'ok'"
+                [class.bg-secondary]="getStockStatus(product) === 'low'"
+                [class.bg-error]="getStockStatus(product) === 'out'"
+                [style.width.%]="Math.min((product.stock / 100) * 100, 100)">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-2 flex justify-end gap-2">
+            <button (click)="openEdit(product)"
+              class="p-2 text-primary hover:bg-primary-container rounded-xl transition-colors">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button (click)="deleteProduct(product.id)"
+              class="p-2 text-error hover:bg-error-container rounded-xl transition-colors">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+        </div>
+      }
+
+      @if (!products().length) {
+        <div class="text-center py-16">
+          <p class="text-[6rem]">🍬</p>
+          <p class="text-on-surface-variant text-[1.8rem] font-bold mt-4">No hay productos</p>
+          <button (click)="openNew()" class="mt-4 candy-gradient text-white px-6 py-3 rounded-xl font-bold text-[1.4rem] hover:opacity-90">
+            + Agregar primero
+          </button>
+        </div>
+      }
+    </div>
+  }
+</div>
+
+<!-- ═══ Modal: Nuevo/Editar Producto ═══ -->
+@if (showModal() && editingProduct()) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="popup-candy rounded-3xl p-8 w-full max-w-lg shadow-2xl animate-bounce-in overflow-y-auto max-h-[90vh]"
+         (click)="$event.stopPropagation()">
+
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-white text-[2.5rem] font-headline">
+          {{ editingProduct()?.id ? '✏️ Editar' : '➕ Nuevo' }} Producto
+        </h2>
+        <button (click)="closeModal()" class="text-white/70 hover:text-white">
+          <mat-icon class="text-[2.8rem]">close</mat-icon>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-[1.3rem] font-bold mb-1">Nombre *</label>
+          <input type="text" [value]="editingProduct()?.name || ''"
+            (input)="updateField('name', $any($event.target).value)"
+            placeholder="Nombre del dulce"
+            class="w-full px-4 py-3 rounded-xl text-[1.4rem] outline-none focus:ring-2 focus:ring-white/30">
+        </div>
+
+        <div>
+          <label class="block text-[1.3rem] font-bold mb-1">Descripción</label>
+          <textarea [value]="editingProduct()?.description || ''"
+            (input)="updateField('description', $any($event.target).value)"
+            rows="2" placeholder="Descripción del producto"
+            class="w-full px-4 py-3 rounded-xl text-[1.4rem] outline-none focus:ring-2 focus:ring-white/30 resize-none">
+          </textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[1.3rem] font-bold mb-1">Precio *</label>
+            <input type="number" [value]="editingProduct()?.price || 0"
+              (input)="updateField('price', +$any($event.target).value)"
+              min="0" step="0.01"
+              class="w-full px-4 py-3 rounded-xl text-[1.4rem] outline-none focus:ring-2 focus:ring-white/30">
+          </div>
+          <div>
+            <label class="block text-[1.3rem] font-bold mb-1">Stock</label>
+            <input type="number" [value]="editingProduct()?.stock || 0"
+              (input)="updateField('stock', +$any($event.target).value)"
+              min="0"
+              class="w-full px-4 py-3 rounded-xl text-[1.4rem] outline-none focus:ring-2 focus:ring-white/30">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[1.3rem] font-bold mb-1">Categoría</label>
+            <select [value]="editingProduct()?.category_id || ''"
+              (change)="updateField('category_id', +$any($event.target).value)"
+              class="w-full px-4 py-3 rounded-xl text-[1.4rem] outline-none focus:ring-2 focus:ring-white/30 bg-white/15">
+              <option value="">Sin categoría</option>
+              @for (cat of categories(); track cat.id) {
+                <option [value]="cat.id">{{ cat.icon }} {{ cat.name }}</option>
+              }
+            </select>
+          </div>
+          <div>
+            <label class="block text-[1.3rem] font-bold mb-1">Alerta en stock ≤</label>
+            <input type="number" [value]="editingProduct()?.low_stock_at || 10"
+              (input)="updateField('low_stock_at', +$any($event.target).value)"
+              min="1"
+              class="w-full px-4 py-3 rounded-xl text-[1.4rem] outline-none focus:ring-2 focus:ring-white/30">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[1.3rem] font-bold mb-1">URL de imagen</label>
+          <input type="text" [value]="editingProduct()?.image_url || ''"
+            (input)="updateField('image_url', $any($event.target).value)"
+            placeholder="https://..."
+            class="w-full px-4 py-3 rounded-xl text-[1.4rem] outline-none focus:ring-2 focus:ring-white/30">
+        </div>
+
+        <label class="flex items-center gap-3 cursor-pointer">
+          <input type="checkbox" [checked]="editingProduct()?.is_featured || false"
+            (change)="updateField('is_featured', $any($event.target).checked)"
+            class="w-5 h-5">
+          <span class="text-[1.4rem] font-bold">⭐ Mostrar como destacado</span>
+        </label>
+      </div>
+
+      <button (click)="saveProduct()" [disabled]="saving()"
+        class="w-full mt-6 bg-white text-primary font-black text-[1.6rem] py-4 rounded-xl
+               hover:bg-white/90 active:scale-95 transition-all shadow-lg disabled:opacity-60">
+        @if (saving()) { ⏳ Guardando... } @else { 💾 Guardar Producto }
+      </button>
+    </div>
+  </div>
+}

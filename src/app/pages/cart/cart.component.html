@@ -1,0 +1,139 @@
+<div class="min-h-screen bg-surface">
+
+  <!-- Header -->
+  <header class="bg-white shadow-sm border-b border-primary-container/30 px-6 py-4 flex items-center gap-4">
+    <a routerLink="/" class="text-primary hover:scale-105 transition-transform">
+      <mat-icon class="text-[2.8rem]">arrow_back</mat-icon>
+    </a>
+    <img src="/assets/logo.webp" alt="Logo" class="w-12 h-12 rounded-full border-2 border-primary/20">
+    <h1 class="font-headline text-primary text-[2.4rem]">Mi Carrito 🛒</h1>
+  </header>
+
+  <div class="max-w-5xl mx-auto px-6 py-10">
+
+    @if (cart.isEmpty()) {
+      <div class="text-center py-20">
+        <div class="text-[8rem] mb-4">🍬</div>
+        <h2 class="font-headline text-primary text-[3rem] mb-3">¡Tu carrito está vacío!</h2>
+        <p class="text-on-surface-variant text-[1.6rem] mb-8">Agrega algunos dulces deliciosos</p>
+        <a routerLink="/" class="candy-gradient text-white px-8 py-4 rounded-full font-bold text-[1.6rem] hover:opacity-90 shadow-lg">
+          🍭 Ver dulces
+        </a>
+      </div>
+    } @else {
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- Lista de items -->
+        <div class="lg:col-span-2 space-y-4">
+          @for (item of cart.items(); track item.product_id) {
+            <div class="bg-white rounded-2xl p-5 shadow-md flex items-center gap-5 hover:shadow-lg transition-shadow">
+              <img [src]="item.image_url || 'https://picsum.photos/seed/dulce/200/200'"
+                [alt]="item.name" class="w-20 h-20 rounded-xl object-cover shrink-0">
+
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-[1.6rem] text-on-surface line-clamp-1">{{ item.name }}</h3>
+                <p class="text-primary font-black text-[1.8rem]">{{ item.price | currency:'MXN':'$' }}</p>
+              </div>
+
+              <div class="flex items-center gap-3 shrink-0">
+                <button (click)="cart.updateQuantity(item.product_id, item.quantity - 1)"
+                  class="w-9 h-9 bg-surface-container rounded-full flex items-center justify-center hover:bg-primary-container transition-colors font-bold text-[1.8rem]">−
+                </button>
+                <span class="font-black text-[1.8rem] w-8 text-center">{{ item.quantity }}</span>
+                <button (click)="cart.updateQuantity(item.product_id, item.quantity + 1)"
+                  class="w-9 h-9 candy-gradient text-white rounded-full flex items-center justify-center hover:opacity-90 font-bold text-[1.8rem]">+
+                </button>
+              </div>
+
+              <div class="text-right shrink-0">
+                <p class="font-black text-primary text-[1.6rem]">{{ subtotal(item.price, item.quantity) | currency:'MXN':'$' }}</p>
+                <button (click)="cart.removeItem(item.product_id)"
+                  class="text-error hover:scale-110 transition-transform mt-1">
+                  <mat-icon>delete_outline</mat-icon>
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Resumen -->
+        <div class="lg:col-span-1">
+          <div class="bg-white rounded-2xl p-6 shadow-md sticky top-24">
+            <h2 class="font-headline text-primary text-[2.4rem] mb-5">Resumen</h2>
+
+            <div class="space-y-3 mb-5 text-[1.5rem]">
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">Productos ({{ cart.totalItems() }})</span>
+                <span class="font-bold">{{ cart.totalPrice() | currency:'MXN':'$' }}</span>
+              </div>
+              <div class="flex justify-between text-tertiary font-bold">
+                <span>Recogida en tienda</span>
+                <span>¡Gratis!</span>
+              </div>
+              <div class="border-t border-primary-container pt-3 flex justify-between">
+                <span class="font-black text-[1.8rem]">Total</span>
+                <span class="font-black text-primary text-[2rem]">{{ cart.totalPrice() | currency:'MXN':'$' }}</span>
+              </div>
+            </div>
+
+            @if (!auth.isLoggedIn()) {
+              <div class="bg-primary-container rounded-xl p-4 mb-4 text-center">
+                <p class="text-on-primary-container text-[1.3rem] font-bold mb-2">Inicia sesión para ordenar</p>
+                <a routerLink="/login" class="candy-gradient text-white px-4 py-2 rounded-full text-[1.3rem] font-bold hover:opacity-90">
+                  Iniciar Sesión
+                </a>
+              </div>
+            }
+
+            @if (auth.isLoggedIn()) {
+              <div class="space-y-3 mb-5">
+                <div>
+                  <label class="block text-on-surface font-bold text-[1.3rem] mb-1">📅 Hora de recogida</label>
+                  <input type="datetime-local" [(ngModel)]="pickupTime"
+                    class="w-full bg-surface-container rounded-xl px-4 py-3 text-[1.4rem] outline-none focus:ring-2 focus:ring-primary/30">
+                </div>
+                <div>
+                  <label class="block text-on-surface font-bold text-[1.3rem] mb-1">📝 Notas (opcional)</label>
+                  <textarea [(ngModel)]="notes" rows="2" placeholder="Alguna indicación especial..."
+                    class="w-full bg-surface-container rounded-xl px-4 py-3 text-[1.4rem] outline-none focus:ring-2 focus:ring-primary/30 resize-none">
+                  </textarea>
+                </div>
+              </div>
+            }
+
+            @if (error()) {
+              <p class="text-error text-[1.3rem] mb-3 font-bold">⚠️ {{ error() }}</p>
+            }
+
+            <button (click)="placeOrder()"
+              [disabled]="!auth.isLoggedIn() || loading()"
+              class="w-full candy-gradient text-white py-4 rounded-xl font-black text-[1.6rem]
+                     hover:opacity-90 active:scale-95 transition-all shadow-lg
+                     disabled:opacity-50 disabled:cursor-not-allowed">
+              @if (loading()) { ⏳ Procesando... } @else { 🏪 Confirmar Pedido }
+            </button>
+
+            <button (click)="cart.clear()"
+              class="w-full mt-3 text-error text-[1.3rem] font-bold py-2 hover:bg-error-container rounded-xl transition-colors">
+              🗑️ Vaciar carrito
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Modal de éxito -->
+    @if (orderSuccess()) {
+      <div class="modal-overlay" (click)="orderSuccess.set(false)">
+        <div class="popup-candy rounded-3xl p-10 max-w-md w-full shadow-2xl text-center animate-bounce-in" (click)="$event.stopPropagation()">
+          <div class="text-[6rem] mb-4">🎉</div>
+          <h2 class="text-white text-[3rem] font-headline mb-3">¡Pedido confirmado!</h2>
+          <p class="text-white/90 text-[1.6rem] mb-6">Tu pedido #{{ orderId() }} ha sido registrado.<br>Te esperamos en la tienda.</p>
+          <a routerLink="/" class="inline-block bg-white text-primary font-black text-[1.6rem] px-8 py-3 rounded-full hover:scale-105 transition-transform shadow-md">
+            🍭 Seguir comprando
+          </a>
+        </div>
+      </div>
+    }
+  </div>
+</div>

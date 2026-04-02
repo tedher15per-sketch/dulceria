@@ -1,0 +1,205 @@
+/* La Casa de los Dulces — Estilos globales */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;500;600;700;800;900&family=Nunito+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons|Material+Symbols+Outlined');
+@import "tailwindcss";
+
+@theme {
+  /* ── Tipografías ── */
+  --font-headline: "Pacifico", cursive;
+  --font-body: "Nunito", sans-serif;
+  --font-label: "Nunito Sans", sans-serif;
+
+  /* ── Paleta Rosa Principal ── */
+  --color-primary: #d63384;
+  --color-primary-dim: #b5286e;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #fce4f0;
+  --color-on-primary-container: #8b1a4a;
+
+  /* ── Acento Amarillo/Dorado ── */
+  --color-secondary: #f59e0b;
+  --color-secondary-container: #fef3c7;
+  --color-on-secondary-container: #92400e;
+
+  /* ── Menta / Verde suave ── */
+  --color-tertiary: #10b981;
+  --color-tertiary-container: #d1fae5;
+  --color-on-tertiary-container: #065f46;
+
+  /* ── Errores ── */
+  --color-error: #dc2626;
+  --color-error-container: #fee2e2;
+  --color-on-error-container: #7f1d1d;
+
+  /* ── Superficies (fondo crema suave) ── */
+  --color-surface: #fff8fb;
+  --color-on-surface: #2d1b22;
+  --color-on-surface-variant: #7a5c68;
+
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #fdf0f6;
+  --color-surface-container: #f8e1ed;
+  --color-surface-container-high: #f2d0e3;
+  --color-surface-container-highest: #ebbfd8;
+
+  /* ── Bordes ── */
+  --color-outline: #b07a93;
+  --color-outline-variant: #e8b4ce;
+
+  /* ── Radios ── */
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+}
+
+/* ── Base ── */
+html {
+  font-size: 62.5%; /* 1rem = 10px */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-size: 1.4rem;
+}
+
+h1, h2, h3, h4, h5, h6, .font-headline {
+  font-family: var(--font-headline);
+  letter-spacing: -0.01em;
+}
+
+/* ── Helpers ── */
+.candy-shadow {
+  box-shadow: 0 20px 40px -10px rgba(214, 51, 132, 0.12);
+}
+
+.candy-gradient {
+  background: linear-gradient(135deg, #d63384 0%, #f472b6 50%, #fb923c 100%);
+}
+
+.candy-gradient-soft {
+  background: linear-gradient(135deg, #fce4f0 0%, #fef3c7 100%);
+}
+
+.candy-border-gradient {
+  background: linear-gradient(white, white) padding-box,
+              linear-gradient(135deg, #d63384, #f472b6, #fb923c) border-box;
+  border: 2px solid transparent;
+}
+
+/* ── Popups: fondo rosa + texto blanco (según regla AGENTS.md) ── */
+.popup-candy {
+  background: linear-gradient(135deg, #d63384 0%, #e91e8c 100%);
+  color: #ffffff;
+}
+
+.popup-candy h2,
+.popup-candy h3,
+.popup-candy label,
+.popup-candy p {
+  color: #ffffff;
+}
+
+.popup-candy input,
+.popup-candy select,
+.popup-candy textarea {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #ffffff;
+}
+
+.popup-candy input::placeholder,
+.popup-candy select::placeholder,
+.popup-candy textarea::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+/* ── Animaciones ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  80% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-bounce-in { animation: bounceIn 0.4s ease-out forwards; }
+.animate-slide-up { animation: slideUp 0.3s ease-out forwards; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-surface-container-low); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary-container);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+
+/* ── Material Icons ── */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ── Badge de carrito ── */
+.cart-badge {
+  background: var(--color-secondary);
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 1rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: -4px;
+  right: -4px;
+}
+
+/* ── Overlay de modales ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* ── Estrellitas rating ── */
+.stars-yellow { color: #f59e0b; }
+
+/* ── Toast notifications ── */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 9999;
+  background: linear-gradient(135deg, #d63384, #e91e8c);
+  color: white;
+  padding: 1.2rem 2rem;
+  border-radius: 1.2rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  box-shadow: 0 8px 32px rgba(214,51,132,0.35);
+  animation: slideUp 0.3s ease-out forwards;
+}
