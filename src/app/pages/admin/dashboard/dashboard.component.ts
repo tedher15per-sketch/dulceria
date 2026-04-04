@@ -139,7 +139,7 @@ interface DashboardData {
                       </div>
                     </div>
                     <div class="text-right">
-                      <p class="text-primary font-black text-[1.4rem]">${{ (+p.price).toFixed(2) }}</p>
+                      <p class="text-primary font-black text-[1.4rem]">$ {{ (+p.price).toFixed(2) }}</p>
                       <p class="text-on-surface-variant text-[1.1rem]">Stock: {{ p.stock }}</p>
                     </div>
                   </div>
@@ -168,7 +168,7 @@ interface DashboardData {
                     <p class="text-on-surface-variant text-[1.2rem]">{{ order.created_at | date:'dd/MM HH:mm' }}</p>
                   </div>
                   <div class="text-right flex flex-col items-end gap-1">
-                    <p class="font-black text-primary text-[1.5rem]">${{ (+order.total).toFixed(2) }}</p>
+                    <p class="font-black text-primary text-[1.5rem]">$ {{ (+order.total).toFixed(2) }}</p>
                     <span [class]="getStatusClass(order.status)" class="text-[1rem] font-bold px-3 py-0.5 rounded-full border">{{ getStatusLabel(order.status) }}</span>
                   </div>
                 </div>
