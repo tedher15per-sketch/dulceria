@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { AuthService } from './auth.service';
+import { environment } from '../../environments/environment';
 
 export interface Product {
   id: number;
@@ -38,7 +39,7 @@ export interface Category {
 
 @Injectable({ providedIn: 'root' })
 export class CandyService {
-  private readonly API = 'http://localhost:3001/api';
+  private readonly API = environment.apiUrl;
 
   constructor(private http: HttpClient, private auth: AuthService) {}
 

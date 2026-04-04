@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { createOrder, getOrders, getOrder, updateOrderStatus } from '../controllers/orders.controller.js';
-import { authenticateToken, requireAdmin } from '../middleware/auth.middleware.js';
+import { createOrder, getOrders, getOrder, updateOrderStatus } from '../controllers/orders.controller';
+import { authenticateToken, requireAdmin } from '../middleware/auth.middleware';
 
 const router = Router();
 

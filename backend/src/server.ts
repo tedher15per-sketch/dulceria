@@ -1,12 +1,12 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import { testConnection } from './config/database.js';
-import authRoutes from './routes/auth.routes.js';
-import productRoutes from './routes/products.routes.js';
-import orderRoutes from './routes/orders.routes.js';
-import commentRoutes from './routes/comments.routes.js';
-import analyticsRoutes from './routes/analytics.routes.js';
+import { testConnection } from './config/database';
+import authRoutes from './routes/auth.routes';
+import productRoutes from './routes/products.routes';
+import orderRoutes from './routes/orders.routes';
+import commentRoutes from './routes/comments.routes';
+import analyticsRoutes from './routes/analytics.routes';
 
 dotenv.config();
 

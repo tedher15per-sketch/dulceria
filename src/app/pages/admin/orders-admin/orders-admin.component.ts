@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -118,7 +119,7 @@ export class OrdersAdminComponent implements OnInit {
   loadOrders() {
     this.loading.set(true);
     const status = this.filterStatus() ? `?status=${this.filterStatus()}` : '';
-    this.http.get<any[]>(`http://localhost:3001/api/orders${status}`, {
+    this.http.get<any[]>(`${environment.apiUrl}/orders${status}`, {
       headers: new HttpHeaders(this.auth.getAuthHeaders())
     }).subscribe({
       next: d => { this.orders.set(d); this.loading.set(false); },
@@ -127,7 +128,7 @@ export class OrdersAdminComponent implements OnInit {
   }
 
   changeStatus(id: number, status: string) {
-    this.http.patch(`http://localhost:3001/api/orders/${id}/status`, { status }, {
+    this.http.patch(`${environment.apiUrl}/orders/${id}/status`, { status }, {
       headers: new HttpHeaders(this.auth.getAuthHeaders())
     }).subscribe({ next: () => this.loadOrders(), error: () => {} });
   }

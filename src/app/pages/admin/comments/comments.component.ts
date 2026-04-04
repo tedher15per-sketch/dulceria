@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
@@ -102,19 +103,19 @@ export class CommentsAdminComponent implements OnInit {
   ngOnInit() { this.loadComments(); }
 
   loadComments() {
-    this.http.get<any[]>('http://localhost:3001/api/comments/admin/all', {
+    this.http.get<any[]>(`${environment.apiUrl}/comments/admin/all`, {
       headers: new HttpHeaders(this.auth.getAuthHeaders())
     }).subscribe({ next: d => { this.comments.set(d); this.loading.set(false); }, error: () => this.loading.set(false) });
   }
 
   moderate(id: number, approved: boolean) {
-    this.http.patch(`http://localhost:3001/api/comments/${id}`, { approved }, {
+    this.http.patch(`${environment.apiUrl}/comments/${id}`, { approved }, {
       headers: new HttpHeaders(this.auth.getAuthHeaders())
     }).subscribe({ next: () => this.loadComments(), error: () => {} });
   }
 
   deleteComment(id: number) {
-    this.http.delete(`http://localhost:3001/api/comments/${id}`, {
+    this.http.delete(`${environment.apiUrl}/comments/${id}`, {
       headers: new HttpHeaders(this.auth.getAuthHeaders())
     }).subscribe({ next: () => this.comments.update(c => c.filter(x => x.id !== id)), error: () => {} });
   }

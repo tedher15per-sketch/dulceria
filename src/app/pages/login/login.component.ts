@@ -22,7 +22,7 @@ import { MatIconModule } from '@angular/material/icon';
       <div class="popup-candy w-full max-w-md rounded-3xl p-10 shadow-2xl relative z-10 animate-bounce-in">
         <!-- Logo -->
         <div class="text-center mb-8">
-          <img src="/assets/logo.webp" alt="La Casa de los Dulces" class="w-28 h-28 mx-auto rounded-full object-cover mb-4 border-4 border-white/30 shadow-lg">
+          <img src="/assets/logo.jpg" onerror="this.style.display='none'" alt="La Casa de los Dulces" class="w-28 h-28 mx-auto rounded-full object-cover mb-4 border-4 border-white/30 shadow-lg bg-primary-container">
           <h1 class="text-[3rem] font-headline text-white">Bienvenida 🍭</h1>
           <p class="text-white/80 text-[1.4rem] mt-1">Inicia sesión en tu cuenta</p>
         </div>

@@ -18,9 +18,11 @@ interface AuthResponse {
   user: User;
 }
 
+import { environment } from '../../environments/environment';
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly API = 'http://localhost:3001/api/auth';
+  private readonly API = `${environment.apiUrl}/auth`;
 
   private _user = signal<User | null>(this.loadUser());
   private _token = signal<string | null>(localStorage.getItem('dulceria_token'));
@@ -62,8 +64,12 @@ export class AuthService {
   }
 
   private loadUser(): User | null {
-    const raw = localStorage.getItem('dulceria_user');
-    return raw ? JSON.parse(raw) : null;
+    try {
+      const raw = localStorage.getItem('dulceria_user');
+      return raw && raw !== 'undefined' ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
   }
 
   getAuthHeaders() {

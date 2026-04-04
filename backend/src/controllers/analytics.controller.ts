@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { query } from '../config/database.js';
+import { query } from '../config/database';
 
 // POST /api/analytics/pageview — registrar visita
 export async function recordPageView(req: Request, res: Response): Promise<void> {

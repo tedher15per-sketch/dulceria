@@ -1,3 +1,4 @@
+import { environment } from '../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from './auth.service';
@@ -22,7 +23,7 @@ export interface Order {
 
 @Injectable({ providedIn: 'root' })
 export class OrderService {
-  private readonly API = 'http://localhost:3001/api/orders';
+  private readonly API = `${environment.apiUrl}/orders`;
 
   constructor(private http: HttpClient, private auth: AuthService) {}
 

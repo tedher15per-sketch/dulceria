@@ -7,6 +7,7 @@ import { HttpClient } from '@angular/common/http';
 import { CandyService, Product, Category } from './services/candy.service';
 import { CartService } from './services/cart.service';
 import { AuthService } from './services/auth.service';
+import { environment } from '../environments/environment';
 
 @Component({
   selector: 'app-storefront',
@@ -54,7 +55,7 @@ export class StorefrontComponent implements OnInit {
   }
 
   trackPageView() {
-    this.http.post('http://localhost:3001/api/analytics/pageview', { page: '/' }).subscribe({ error: () => {} });
+    this.http.post(`${environment.apiUrl}/analytics/pageview`, { page: '/' }).subscribe({ error: () => {} });
   }
 
   loadCategories() {
@@ -94,7 +95,7 @@ export class StorefrontComponent implements OnInit {
   }
 
   loadComments() {
-    this.http.get<any[]>('http://localhost:3001/api/comments').subscribe({
+    this.http.get<any[]>(`${environment.apiUrl}/comments`).subscribe({
       next: data => this.comments.set(data),
       error: () => this.comments.set(this.getMockComments())
     });
@@ -130,14 +131,14 @@ export class StorefrontComponent implements OnInit {
 
   getMockProducts(): Product[] {
     return [
-      { id: 1, name: 'Paleta de Tamarindo', description: 'Deliciosa paleta con chile', price: 10, stock: 50, category_id: 1, category_name: 'Paletas', category_slug: 'paletas', image_url: 'https://picsum.photos/seed/paleta/400/400', is_featured: true, is_active: true, views: 10, low_stock_at: 10, created_at: '' },
-      { id: 2, name: 'Gomitas Ositos', description: 'Gomitas surtidas de colores', price: 25, stock: 120, category_id: 2, category_name: 'Gomitas', category_slug: 'gomitas', image_url: 'https://picsum.photos/seed/gomi/400/400', is_featured: true, is_active: true, views: 45, low_stock_at: 10, created_at: '' },
-      { id: 3, name: 'Chocolate Artesanal', description: 'Chocolate oscuro con almendras', price: 45, stock: 30, category_id: 3, category_name: 'Chocolates', category_slug: 'chocolates', image_url: 'https://picsum.photos/seed/choco/400/400', is_featured: true, is_active: true, views: 88, low_stock_at: 10, created_at: '' },
-      { id: 4, name: 'Caramelo de Leche', description: 'Suaves caramelos de vainilla', price: 5, stock: 200, category_id: 5, category_name: 'Caramelos', category_slug: 'caramelos', image_url: 'https://picsum.photos/seed/cara/400/400', is_featured: false, is_active: true, views: 15, low_stock_at: 10, created_at: '' },
-      { id: 5, name: 'Trufas de Cajeta', description: 'Trufas artesanales de chocolate belga', price: 60, stock: 5, category_id: 3, category_name: 'Chocolates', category_slug: 'chocolates', image_url: 'https://picsum.photos/seed/trufa/400/400', is_featured: true, is_active: true, views: 120, low_stock_at: 10, created_at: '' },
-      { id: 6, name: 'Pepitas con Chile', description: 'Pepitas con cobertura de chile y limón', price: 15, stock: 8, category_id: 4, category_name: 'Tradicionales', category_slug: 'tradicionales', image_url: 'https://picsum.photos/seed/pepita/400/400', is_featured: false, is_active: true, views: 30, low_stock_at: 10, created_at: '' },
-      { id: 7, name: 'Paleta Pulparindo', description: 'Extra picante y sabrosa', price: 8, stock: 75, category_id: 1, category_name: 'Paletas', category_slug: 'paletas', image_url: 'https://picsum.photos/seed/pulpa/400/400', is_featured: false, is_active: true, views: 55, low_stock_at: 10, created_at: '' },
-      { id: 8, name: 'Gomitas Día de Muertos', description: 'Sabores tropicales', price: 30, stock: 40, category_id: 2, category_name: 'Gomitas', category_slug: 'gomitas', image_url: 'https://picsum.photos/seed/gomi2/400/400', is_featured: false, is_active: true, views: 22, low_stock_at: 10, created_at: '' },
+      { id: 1, name: 'Paleta de Tamarindo', description: 'Deliciosa paleta con chile', price: 10, stock: 50, category_id: 1, category_name: 'Paletas', category_slug: 'paletas', image_url: '/assets/lollipops.png', is_featured: true, is_active: true, views: 10, low_stock_at: 10, created_at: '' },
+      { id: 2, name: 'Gomitas Ositos', description: 'Gomitas surtidas de colores', price: 25, stock: 120, category_id: 2, category_name: 'Gomitas', category_slug: 'gomitas', image_url: '/assets/gummy.png', is_featured: true, is_active: true, views: 45, low_stock_at: 10, created_at: '' },
+      { id: 3, name: 'Chocolate Artesanal', description: 'Chocolate oscuro con almendras', price: 45, stock: 30, category_id: 3, category_name: 'Chocolates', category_slug: 'chocolates', image_url: '/assets/chocolates.png', is_featured: true, is_active: true, views: 88, low_stock_at: 10, created_at: '' },
+      { id: 4, name: 'Caramelo de Leche', description: 'Suaves caramelos de vainilla', price: 5, stock: 200, category_id: 5, category_name: 'Caramelos', category_slug: 'caramelos', image_url: '/assets/gummy.png', is_featured: false, is_active: true, views: 15, low_stock_at: 10, created_at: '' },
+      { id: 5, name: 'Trufas de Cajeta', description: 'Trufas artesanales de chocolate belga', price: 60, stock: 5, category_id: 3, category_name: 'Chocolates', category_slug: 'chocolates', image_url: '/assets/chocolates.png', is_featured: true, is_active: true, views: 120, low_stock_at: 10, created_at: '' },
+      { id: 6, name: 'Pepitas con Chile', description: 'Pepitas con cobertura de chile y limón', price: 15, stock: 8, category_id: 4, category_name: 'Tradicionales', category_slug: 'tradicionales', image_url: '/assets/lollipops.png', is_featured: false, is_active: true, views: 30, low_stock_at: 10, created_at: '' },
+      { id: 7, name: 'Paleta Pulparindo', description: 'Extra picante y sabrosa', price: 8, stock: 75, category_id: 1, category_name: 'Paletas', category_slug: 'paletas', image_url: '/assets/lollipops.png', is_featured: false, is_active: true, views: 55, low_stock_at: 10, created_at: '' },
+      { id: 8, name: 'Gomitas Día de Muertos', description: 'Sabores tropicales', price: 30, stock: 40, category_id: 2, category_name: 'Gomitas', category_slug: 'gomitas', image_url: '/assets/gummy.png', is_featured: false, is_active: true, views: 22, low_stock_at: 10, created_at: '' },
     ];
   }
 

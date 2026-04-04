@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -130,7 +131,7 @@ export class DashboardComponent implements OnInit {
   constructor(private http: HttpClient, private auth: AuthService) {}
 
   ngOnInit() {
-    this.http.get<DashboardData>('http://localhost:3001/api/analytics/summary', {
+    this.http.get<DashboardData>(`${environment.apiUrl}/analytics/summary`, {
       headers: new HttpHeaders(this.auth.getAuthHeaders())
     }).subscribe({
       next: (d) => {

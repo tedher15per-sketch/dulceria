@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { query } from '../config/database.js';
-import { AuthRequest } from '../middleware/auth.middleware.js';
+import { query } from '../config/database';
+import { AuthRequest } from '../middleware/auth.middleware';
 
 // POST /api/comments — dejar comentario
 export async function createComment(req: AuthRequest, res: Response): Promise<void> {

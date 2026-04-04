@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
@@ -92,7 +93,7 @@ export class AnalyticsComponent implements OnInit {
   constructor(private http: HttpClient, private auth: AuthService) {}
 
   ngOnInit() {
-    this.http.get<any>('http://localhost:3001/api/analytics/summary', {
+    this.http.get<any>(`${environment.apiUrl}/analytics/summary`, {
       headers: new HttpHeaders(this.auth.getAuthHeaders())
     }).subscribe({
       next: d => {

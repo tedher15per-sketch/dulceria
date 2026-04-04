@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { recordPageView, getAnalyticsSummary, getAlertsConfig, updateAlertsConfig } from '../controllers/analytics.controller.js';
-import { requireAdmin } from '../middleware/auth.middleware.js';
+import { recordPageView, getAnalyticsSummary, getAlertsConfig, updateAlertsConfig } from '../controllers/analytics.controller';
+import { requireAdmin } from '../middleware/auth.middleware';
 
 const router = Router();
 

@@ -11,7 +11,7 @@
  */
 
 import axios from 'axios';
-import { query } from '../config/database.js';
+import { query } from '../config/database';
 
 async function getAlertConfig() {
   const result = await query('SELECT * FROM alert_config WHERE id = 1');

@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
-import { query } from '../config/database.js';
-import { sendNewOrderAlert } from '../services/whatsapp.service.js';
-import { sendNewOrderEmail, sendOrderConfirmationEmail } from '../services/email.service.js';
-import { AuthRequest } from '../middleware/auth.middleware.js';
+import { query } from '../config/database';
+import { sendNewOrderAlert } from '../services/whatsapp.service';
+import { sendNewOrderEmail, sendOrderConfirmationEmail } from '../services/email.service';
+import { AuthRequest } from '../middleware/auth.middleware';
 
 // POST /api/orders — crear pedido (pickup store)
 export async function createOrder(req: AuthRequest, res: Response): Promise<void> {
@@ -13,7 +13,7 @@ export async function createOrder(req: AuthRequest, res: Response): Promise<void
     return;
   }
 
-  const client = await (await import('../config/database.js')).pool.connect();
+  const client = await (await import('../config/database')).pool.connect();
 
   try {
     await client.query('BEGIN');

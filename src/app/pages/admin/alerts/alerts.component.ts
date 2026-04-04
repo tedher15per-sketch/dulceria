@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -130,14 +131,14 @@ export class AlertsComponent implements OnInit {
   constructor(private http: HttpClient, private auth: AuthService) {}
 
   ngOnInit() {
-    this.http.get<any>('http://localhost:3001/api/analytics/alerts-config', {
+    this.http.get<any>(`${environment.apiUrl}/analytics/alerts-config`, {
       headers: new HttpHeaders(this.auth.getAuthHeaders())
     }).subscribe({ next: d => { if (d) this.config = { ...this.config, ...d }; }, error: () => {} });
   }
 
   saveConfig() {
     this.saving.set(true);
-    this.http.put('http://localhost:3001/api/analytics/alerts-config', this.config, {
+    this.http.put(`${environment.apiUrl}/analytics/alerts-config`, this.config, {
       headers: new HttpHeaders(this.auth.getAuthHeaders())
     }).subscribe({
       next: () => { this.saving.set(false); this.saved.set(true); setTimeout(() => this.saved.set(false), 3000); },

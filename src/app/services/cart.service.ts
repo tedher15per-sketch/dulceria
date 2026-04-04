@@ -61,7 +61,11 @@ export class CartService {
   }
 
   private loadCart(): CartItem[] {
-    const raw = localStorage.getItem(this.STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
+    try {
+      const raw = localStorage.getItem(this.STORAGE_KEY);
+      return raw && raw !== 'undefined' ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
   }
 }

@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { query } from '../config/database.js';
+import { query } from '../config/database';
 
 export async function register(req: Request, res: Response): Promise<void> {
   const { name, email, password, phone } = req.body;

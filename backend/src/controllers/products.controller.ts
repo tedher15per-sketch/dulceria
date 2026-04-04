@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
-import { query } from '../config/database.js';
-import { sendLowStockAlert } from '../services/whatsapp.service.js';
-import { sendLowStockEmailAlert } from '../services/email.service.js';
+import { query } from '../config/database';
+import { sendLowStockAlert } from '../services/whatsapp.service';
+import { sendLowStockEmailAlert } from '../services/email.service';
 
 // GET /api/products — listar con filtros
 export async function getProducts(req: Request, res: Response): Promise<void> {

@@ -10,7 +10,7 @@
  */
 
 import nodemailer from 'nodemailer';
-import { query } from '../config/database.js';
+import { query } from '../config/database';
 
 let transporter: nodemailer.Transporter | null = null;
 

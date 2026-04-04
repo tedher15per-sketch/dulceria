@@ -6,8 +6,8 @@ import {
   updateProduct,
   deleteProduct,
   getCategories,
-} from '../controllers/products.controller.js';
-import { requireAdmin, authenticateToken } from '../middleware/auth.middleware.js';
+} from '../controllers/products.controller';
+import { requireAdmin, authenticateToken } from '../middleware/auth.middleware';
 
 const router = Router();
 
