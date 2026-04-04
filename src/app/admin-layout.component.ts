@@ -18,7 +18,7 @@ import { AuthService } from './services/auth.service';
         <!-- Logo del admin -->
         <div class="px-6 py-5 border-b border-primary-container/20">
           <div class="flex items-center gap-3">
-            <img src="/assets/logo.webp" alt="Logo" class="w-12 h-12 rounded-full border-2 border-primary/20 shadow-sm">
+            <img src="/assets/logo.jpg" onerror="this.src='/assets/logo.jpg'" alt="Logo" class="w-12 h-12 rounded-full border-2 border-primary/20 shadow-sm object-cover">
             <div>
               <p class="font-headline text-primary text-[1.6rem] leading-tight">La Casa</p>
               <p class="font-headline text-primary text-[1.6rem] leading-tight">de los Dulces</p>
